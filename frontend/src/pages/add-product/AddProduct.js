@@ -5,6 +5,9 @@ import {connect} from "react-redux";
 import ToastShow from "../../component/toasts/ToastShow";
 import AccountNavbar from "../../component/account-navbar/AccountNavbar";
 import {addPerfume} from "../../actions/admin-actions";
+import {faPlusSquare} from "@fortawesome/free-solid-svg-icons";
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
+import {Link} from "react-router-dom";
 
 class AddProduct extends Component {
     initialState = {
@@ -69,7 +72,7 @@ class AddProduct extends Component {
         });
     };
 
-    handleChange = (event) => {
+    handleInputChange = (event) => {
         const {name, value} = event.target;
 
         this.setState({
@@ -95,145 +98,151 @@ class AddProduct extends Component {
                 <div className="container" style={{"display": showToast ? "block" : "none"}}>
                     <ToastShow showToast={showToast} message={"Товар успешно сохранен!"}/>
                 </div>
-                <div className="container mt-5 pb-5">
-                    <h5>Заполните форму</h5>
+                <div className="container mt-5">
+                    <h4><FontAwesomeIcon className="mr-2" icon={faPlusSquare}/>Добавить товар</h4>
                     <br/>
-                    <div className="form-group row">
-                        <label className="col-sm-2 col-form-label">Название парфюма: </label>
-                        <div className="col-sm-6">
-                            <input
-                                type="text"
-                                className={perfumeTitleError ? "form-control is-invalid" : "form-control"}
-                                name="perfumeTitle"
-                                value={perfumeTitle}
-                                onChange={this.handleChange}/>
-                            <div className="invalid-feedback">{perfumeTitleError}</div>
+                    <form onSubmit={this.onFormSubmit}>
+                        <div className="form row mt-3">
+                            <div className="col">
+                                <label>Название парфюма: </label>
+                                <input
+                                    type="text"
+                                    className={perfumeTitleError ? "form-control is-invalid" : "form-control"}
+                                    name="perfumeTitle"
+                                    value={perfumeTitle}
+                                    placeholder="Введите название парфюма"
+                                    onChange={this.handleInputChange}/>
+                                <div className="invalid-feedback">{perfumeTitleError}</div>
+                            </div>
+                            <div className="col">
+                                <label>Производитель: </label>
+                                <input
+                                    type="text"
+                                    className={perfumerError ? "form-control is-invalid" : "form-control"}
+                                    name="perfumer"
+                                    value={perfumer}
+                                    placeholder="Введите производителя"
+                                    onChange={this.handleInputChange}/>
+                                <div className="invalid-feedback">{perfumerError}</div>
+                            </div>
                         </div>
-                    </div>
-                    <div className="form-group row">
-                        <label className="col-sm-2 col-form-label">Парфюмер: </label>
-                        <div className="col-sm-6">
-                            <input
-                                type="text"
-                                className={perfumerError ? "form-control is-invalid" : "form-control"}
-                                name="perfumer"
-                                value={perfumer}
-                                onChange={this.handleChange}/>
-                            <div className="invalid-feedback">{perfumerError}</div>
+                        <div className="form row mt-3">
+                            <div className="col">
+                                <label>Год выпуска: </label>
+                                <input
+                                    type="text"
+                                    className={yearError ? "form-control is-invalid" : "form-control"}
+                                    name="year"
+                                    value={year}
+                                    placeholder="Введите год выпуска"
+                                    onChange={this.handleInputChange}/>
+                                <div className="invalid-feedback">{yearError}</div>
+                            </div>
+                            <div className="col">
+                                <label>Страна: </label>
+                                <input
+                                    type="text"
+                                    className={countryError ? "form-control is-invalid" : "form-control"}
+                                    name="country"
+                                    value={country}
+                                    placeholder="Введите страну производителя"
+                                    onChange={this.handleInputChange}/>
+                                <div className="invalid-feedback">{countryError}</div>
+                            </div>
                         </div>
-                    </div>
-                    <div className="form-group row">
-                        <label className="col-sm-2 col-form-label">Год выпуска: </label>
-                        <div className="col-sm-6">
-                            <input
-                                type="text"
-                                className={yearError ? "form-control is-invalid" : "form-control"}
-                                name="year"
-                                value={year}
-                                onChange={this.handleChange}/>
-                            <div className="invalid-feedback">{yearError}</div>
+                        <div className="form row mt-3">
+                            <div className="col">
+                                <label>Тип: </label>
+                                <input
+                                    type="text"
+                                    className={typeError ? "form-control is-invalid" : "form-control"}
+                                    name="type"
+                                    value={type}
+                                    placeholder="Введите тип парфюма"
+                                    onChange={this.handleInputChange}/>
+                                <div className="invalid-feedback">{typeError}</div>
+                            </div>
+                            <div className="col">
+                                <label>Объем: </label>
+                                <input
+                                    type="text"
+                                    className={volumeError ? "form-control is-invalid" : "form-control"}
+                                    name="volume"
+                                    value={volume}
+                                    placeholder="Введите объем парфюма"
+                                    onChange={this.handleInputChange}/>
+                                <div className="invalid-feedback">{volumeError}</div>
+                            </div>
                         </div>
-                    </div>
-                    <div className="form-group row">
-                        <label className="col-sm-2 col-form-label">Страна: </label>
-                        <div className="col-sm-6">
-                            <input
-                                type="text"
-                                className={countryError ? "form-control is-invalid" : "form-control"}
-                                name="country"
-                                value={country}
-                                onChange={this.handleChange}/>
-                            <div className="invalid-feedback">{countryError}</div>
+                        <div className="form row mt-3">
+                            <div className="col">
+                                <label>Пол: </label>
+                                <input
+                                    type="text"
+                                    className={perfumeGenderError ? "form-control is-invalid" : "form-control"}
+                                    name="perfumeGender"
+                                    value={perfumeGender}
+                                    placeholder="Введите пол"
+                                    onChange={this.handleInputChange}/>
+                                <div className="invalid-feedback">{perfumeGenderError}</div>
+                            </div>
+                            <div className="col">
+                                <label>Верхние ноты: </label>
+                                <input
+                                    type="text"
+                                    className={fragranceTopNotesError ? "form-control is-invalid" : "form-control"}
+                                    name="fragranceTopNotes"
+                                    value={fragranceTopNotes}
+                                    placeholder="Введите верхние ноты"
+                                    onChange={this.handleInputChange}/>
+                                <div className="invalid-feedback">{fragranceTopNotesError}</div>
+                            </div>
                         </div>
-                    </div>
-                    <div className="form-group row">
-                        <label className="col-sm-2 col-form-label">Тип: </label>
-                        <div className="col-sm-6">
-                            <input
-                                type="text"
-                                className={typeError ? "form-control is-invalid" : "form-control"}
-                                name="type"
-                                value={type}
-                                onChange={this.handleChange}/>
-                            <div className="invalid-feedback">{typeError}</div>
+                        <div className="form row mt-3">
+                            <div className="col">
+                                <label>Средние ноты: </label>
+                                <input
+                                    type="text"
+                                    className={fragranceMiddleNotesError ? "form-control is-invalid" : "form-control"}
+                                    name="fragranceMiddleNotes"
+                                    value={fragranceMiddleNotes}
+                                    placeholder="Введите средние ноты"
+                                    onChange={this.handleInputChange}/>
+                                <div className="invalid-feedback">{fragranceMiddleNotesError}</div>
+                            </div>
+                            <div className="col">
+                                <label>Базовые ноты: </label>
+                                <input
+                                    type="text"
+                                    className={fragranceBaseNotesError ? "form-control is-invalid" : "form-control"}
+                                    name="fragranceBaseNotes"
+                                    value={fragranceBaseNotes}
+                                    placeholder="Введите базовые ноты"
+                                    onChange={this.handleInputChange}/>
+                                <div className="invalid-feedback">{fragranceBaseNotesError}</div>
+                            </div>
                         </div>
-                    </div>
-                    <div className="form-group row">
-                        <label className="col-sm-2 col-form-label">Объем: </label>
-                        <div className="col-sm-6">
-                            <input
-                                type="text"
-                                className={volumeError ? "form-control is-invalid" : "form-control"}
-                                name="volume"
-                                value={volume}
-                                onChange={this.handleChange}/>
-                            <div className="invalid-feedback">{volumeError}</div>
+                        <div className="form row mt-3">
+                            <div className="col">
+                                <label>Цена: </label>
+                                <input
+                                    type="text"
+                                    className={priceError ? "form-control is-invalid" : "form-control"}
+                                    name="price"
+                                    value={price}
+                                    placeholder="Введите название парфюма"
+                                    onChange={this.handleInputChange}/>
+                                <div className="invalid-feedback">{priceError}</div>
+                            </div>
+                            <div className="col" style={{marginTop: "35px"}}>
+                                <input type="file"
+                                       name="file"
+                                       onChange={this.handleFileChange}/>
+                            </div>
                         </div>
-                    </div>
-                    <div className="form-group row">
-                        <label className="col-sm-2 col-form-label">Пол: </label>
-                        <div className="col-sm-6">
-                            <input
-                                type="text"
-                                className={perfumeGenderError ? "form-control is-invalid" : "form-control"}
-                                name="perfumeGender"
-                                value={perfumeGender}
-                                onChange={this.handleChange}/>
-                            <div className="invalid-feedback">{perfumeGenderError}</div>
-                        </div>
-                    </div>
-                    <div className="form-group row">
-                        <label className="col-sm-2 col-form-label">Верхние ноты: </label>
-                        <div className="col-sm-6">
-                            <input
-                                type="text"
-                                className={fragranceTopNotesError ? "form-control is-invalid" : "form-control"}
-                                name="fragranceTopNotes"
-                                value={fragranceTopNotes}
-                                onChange={this.handleChange}/>
-                            <div className="invalid-feedback">{fragranceTopNotesError}</div>
-                        </div>
-                    </div>
-                    <div className="form-group row">
-                        <label className="col-sm-2 col-form-label">Средние ноты: </label>
-                        <div className="col-sm-6">
-                            <input
-                                type="text"
-                                className={fragranceMiddleNotesError ? "form-control is-invalid" : "form-control"}
-                                name="fragranceMiddleNotes"
-                                value={fragranceMiddleNotes}
-                                onChange={this.handleChange}/>
-                            <div className="invalid-feedback">{fragranceMiddleNotesError}</div>
-                        </div>
-                    </div>
-                    <div className="form-group row">
-                        <label className="col-sm-2 col-form-label">Базовые ноты: </label>
-                        <div className="col-sm-6">
-                            <input
-                                type="text"
-                                className={fragranceBaseNotesError ? "form-control is-invalid" : "form-control"}
-                                name="fragranceBaseNotes"
-                                value={fragranceBaseNotes}
-                                onChange={this.handleChange}/>
-                            <div className="invalid-feedback">{fragranceBaseNotesError}</div>
-                        </div>
-                    </div>
-                    <div className="form-group row">
-                        <label className="col-sm-2 col-form-label">Цена: </label>
-                        <div className="col-sm-6">
-                            <input
-                                type="text"
-                                className={priceError ? "form-control is-invalid" : "form-control"}
-                                name="price"
-                                value={price}
-                                onChange={this.handleChange}/>
-                            <div className="invalid-feedback">{priceError}</div>
-                        </div>
-                    </div>
-                    <button className="btn btn-dark mr-5" onClick={this.onFormSubmit}>Добавить</button>
-                    <input type="file"
-                           name="file"
-                           onChange={this.handleFileChange}/>
+                        <button type="submit" className="btn btn-dark mt-3">
+                            <FontAwesomeIcon className="mr-2" icon={faPlusSquare}/>Добавить</button>
+                    </form>
                 </div>
             </div>
         );
